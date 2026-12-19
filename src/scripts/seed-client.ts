@@ -1,4 +1,5 @@
 import "dotenv/config"
+import bcrypt from "bcrypt"
 import { db } from "../db/index.js"
 import { clientRedirectUrisTable, clienttable } from "../db/schema.js"
 import { error } from "node:console";
@@ -6,10 +7,11 @@ import { error } from "node:console";
 
 
 async function seedClient() {
+    const clientSecret = await bcrypt.hash("top-secret-only", 10);
     const [client] = await db.insert(clienttable).values({
         name: "testcase name",
         clientId: "test-case",
-        clientSecret: "top-secret-only",
+        clientSecret,
         clientType: "confidential",
         isActive: true
     }).returning();
